@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년 성경 1독</title>
+<meta name="description" content="2027년 사랑하는우리교회 성경 1독표 — 매일 말씀을 읽고 체크하며 창세기부터 요한계시록까지 1년 1독">
+<meta name="theme-color" content="#142235">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="성경 1독">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="사랑하는우리교회">
+<meta property="og:title" content="2027년 사랑하는우리교회 성경 1독">
+<meta property="og:description" content="말씀으로 뿌리 내리고 사랑으로 열매 맺는 교회 — 2027년 성경 1독표 (매일 체크하며 1년 1독)">
+<meta property="og:url" content="https://bongsamh11211-blip.github.io/fellowship-church/">
+<meta property="og:image" content="https://bongsamh11211-blip.github.io/fellowship-church/church_logo_clean.png">
+<link rel="icon" type="image/png" href="church_logo_clean.png">
+<link rel="apple-touch-icon" href="church_logo_clean.png">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --surface-sun: #fdf4f3;
+    --ink: #18222e;
+    --ink-muted: #5a6776;
+    --navy: #1f3a5a;
+    --navy-soft: #e9eff6;
+    --accent: #22548a;
+    --done: #1f6f54;
+    --done-bg: #eef7f3;
+    --sun: #c0392b;
+    --sat: #2c629c;
+    --border: #e1e6ec;
+    --shadow: 0 2px 10px rgba(24, 34, 46, 0.05);
+    --radius: 16px;
+    --motto-leaf: #4a5f2e;
+    --motto-fruit: #9c4426;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141b;
+      --surface: #171f29;
+      --surface-alt: #1d2633;
+      --surface-sun: #281b1c;
+      --ink: #edf1f7;
+      --ink-muted: #98a6b7;
+      --navy: #7ea8d8;
+      --navy-soft: #203044;
+      --accent: #6da0d8;
+      --done: #56c29b;
+      --done-bg: #172d27;
+      --sun: #f08074;
+      --sat: #7cb2ec;
+      --border: #2a3545;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --motto-leaf: #a9c27e;
+      --motto-fruit: #e79a7c;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding: 14px 14px calc(34px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  /* Hero progress card */
+  .hero {
+    background: #142235 url(_platform/backdrops/c1.jpg) center / cover;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 8px 24px rgba(15, 28, 46, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .brand img {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.92);
+    padding: 2px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .brand-text p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.78);
+  }
+  .pct {
+    font-size: 26px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .bar-bg {
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7cc6fe, #5ce0b5);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+  .stat {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 8px 6px;
+  }
+  .stat strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+  }
+
+  /* 2027년 교회 표어 배너 */
+  .motto-banner {
+    background: var(--navy-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    min-width: 0;
+  }
+  .motto-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 10px;
+  }
+  .motto-text {
+    margin: 0;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: clamp(15px, 4.6vw, 17px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    color: var(--navy);
+    word-break: keep-all;
+  }
+  .motto-part {
+    display: inline-block;
+  }
+  .motto-text em {
+    font-style: normal;
+  }
+  .motto-text .leaf { color: var(--motto-leaf); }
+  .motto-text .fruit { color: var(--motto-fruit); }
+  .motto-verse {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-muted);
+  }
+
+  /* Today card */
+  .today-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    min-height: 68px;
+  }
+  .today-card:active { transform: scale(0.99); }
+  .today-card.checked {
+    background: var(--done-bg);
+    border-color: var(--done);
+  }
+  .today-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .today-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .today-card.checked .today-tag { color: var(--done); }
+  .today-reading {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .today-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .check-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--surface);
+    transition: all 0.15s ease;
+  }
+  .check-circle svg {
+    width: 17px;
+    height: 17px;
+    stroke: #fff;
+    stroke-width: 2.8;
+    fill: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .checked .check-circle {
+    background: var(--done);
+    border-color: var(--done);
+  }
+  .checked .check-circle svg { opacity: 1; }
+
+  /* Filter row & month strip */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .month-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .month-strip::-webkit-scrollbar { display: none; }
+  .m-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0 14px;
+    height: 38px;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .m-btn.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+  @media (prefers-color-scheme: dark) {
+    .m-btn.active { color: #0f141b; }
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .month-summary {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .toggle-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 0 12px;
+    height: 34px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .toggle-btn.active {
+    background: var(--navy-soft);
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+
+  /* List */
+  .list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .month-head {
+    background: var(--surface-alt);
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 15px;
+    min-height: 50px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .row:last-child { border-bottom: none; }
+  .row:active { background: var(--navy-soft); }
+  .row.sun { background: var(--surface-sun); }
+  .row.checked { background: var(--done-bg); }
+  .row-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .row-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1.8px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.12s ease;
+  }
+  .row-box svg {
+    width: 14px;
+    height: 14px;
+    stroke: #fff;
+    stroke-width: 2.8;
+    fill: none;
+    opacity: 0;
+  }
+  .row.checked .row-box {
+    background: var(--done);
+    border-color: var(--done);
+  }
+  .row.checked .row-box svg { opacity: 1; }
+  .row-date {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    width: 58px;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .row.sun .row-date { color: var(--sun); }
+  .row.sat .row-date { color: var(--sat); }
+  .row-label {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row.checked .row-label {
+    color: var(--done);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+  .row-ch {
+    font-size: 12px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .empty {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .foot-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding-top: 4px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <img src="church_logo_clean.png" alt="사랑하는우리교회">
+        <div class="brand-text">
+          <h1>2027년 성경 1독</h1>
+          <p>사랑하는우리교회 · 창세기 → 요한계시록</p>
+        </div>
+      </div>
+      <div class="pct" id="pctText">0%</div>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+    <div class="stats">
+      <div class="stat"><strong id="statDays">0 / 365</strong><span>읽은 날</span></div>
+      <div class="stat"><strong id="statCh">0 / 1,189</strong><span>읽은 장</span></div>
+      <div class="stat"><strong id="statStreak">0일</strong><span>연속</span></div>
+    </div>
+  </section>
+
+  <section class="motto-banner" aria-label="2027년 교회 표어">
+    <span class="motto-tag">2027년 표어</span>
+    <p class="motto-text"><span class="motto-part">말씀으로 <em class="leaf">뿌리 내리고</em></span> <span class="motto-part">사랑으로 <em class="fruit">열매 맺는</em> 교회</span></p>
+    <p class="motto-verse">골로새서 1장 3~14절</p>
+  </section>
+
+  <section class="today-card" id="todayCard" role="button" tabindex="0" aria-label="오늘의 말씀 체크">
+    <div class="today-info">
+      <span class="today-tag" id="todayTag">첫날 말씀</span>
+      <span class="today-reading" id="todayReading">창 1-3</span>
+      <span class="today-meta" id="todayMeta">2027년 1월 1일 (금) · 3장</span>
+    </div>
+    <div class="check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </section>
+
+  <section class="controls">
+    <div class="month-strip" id="monthStrip"></div>
+    <div class="toolbar">
+      <span class="month-summary" id="monthSummary"></span>
+      <button type="button" class="toggle-btn" id="unreadToggle">안 읽은 날만</button>
+    </div>
+  </section>
+
+  <section class="list" id="listWrap"></section>
+
+  <div class="foot-note">
+    항목을 누르면 읽음 표시가 자동으로 저장됩니다.<br>
+    붉은 날짜는 주일입니다. 말씀 안에서 은혜로운 한 해 되세요!
+  </div>
+</div>
+
+<script>
+const PLAN = [{"date":"2027-01-01","month":1,"day":1,"weekday":"금","is_sunday":false,"chapters":3,"label":"창 1-3"},{"date":"2027-01-02","month":1,"day":2,"weekday":"토","is_sunday":false,"chapters":4,"label":"창 4-7"},{"date":"2027-01-03","month":1,"day":3,"weekday":"일","is_sunday":true,"chapters":3,"label":"창 8-10"},{"date":"2027-01-04","month":1,"day":4,"weekday":"월","is_sunday":false,"chapters":3,"label":"창 11-13"},{"date":"2027-01-05","month":1,"day":5,"weekday":"화","is_sunday":false,"chapters":3,"label":"창 14-16"},{"date":"2027-01-06","month":1,"day":6,"weekday":"수","is_sunday":false,"chapters":4,"label":"창 17-20"},{"date":"2027-01-07","month":1,"day":7,"weekday":"목","is_sunday":false,"chapters":3,"label":"창 21-23"},{"date":"2027-01-08","month":1,"day":8,"weekday":"금","is_sunday":false,"chapters":3,"label":"창 24-26"},{"date":"2027-01-09","month":1,"day":9,"weekday":"토","is_sunday":false,"chapters":3,"label":"창 27-29"},{"date":"2027-01-10","month":1,"day":10,"weekday":"일","is_sunday":true,"chapters":4,"label":"창 30-33"},{"date":"2027-01-11","month":1,"day":11,"weekday":"월","is_sunday":false,"chapters":3,"label":"창 34-36"},{"date":"2027-01-12","month":1,"day":12,"weekday":"화","is_sunday":false,"chapters":3,"label":"창 37-39"},{"date":"2027-01-13","month":1,"day":13,"weekday":"수","is_sunday":false,"chapters":3,"label":"창 40-42"},{"date":"2027-01-14","month":1,"day":14,"weekday":"목","is_sunday":false,"chapters":4,"label":"창 43-46"},{"date":"2027-01-15","month":1,"day":15,"weekday":"금","is_sunday":false,"chapters":3,"label":"창 47-49"},{"date":"2027-01-16","month":1,"day":16,"weekday":"토","is_sunday":false,"chapters":3,"label":"창 50 · 출 1-2"},{"date":"2027-01-17","month":1,"day":17,"weekday":"일","is_sunday":true,"chapters":3,"label":"출 3-5"},{"date":"2027-01-18","month":1,"day":18,"weekday":"월","is_sunday":false,"chapters":4,"label":"출 6-9"},{"date":"2027-01-19","month":1,"day":19,"weekday":"화","is_sunday":false,"chapters":3,"label":"출 10-12"},{"date":"2027-01-20","month":1,"day":20,"weekday":"수","is_sunday":false,"chapters":3,"label":"출 13-15"},{"date":"2027-01-21","month":1,"day":21,"weekday":"목","is_sunday":false,"chapters":3,"label":"출 16-18"},{"date":"2027-01-22","month":1,"day":22,"weekday":"금","is_sunday":false,"chapters":4,"label":"출 19-22"},{"date":"2027-01-23","month":1,"day":23,"weekday":"토","is_sunday":false,"chapters":3,"label":"출 23-25"},{"date":"2027-01-24","month":1,"day":24,"weekday":"일","is_sunday":true,"chapters":3,"label":"출 26-28"},{"date":"2027-01-25","month":1,"day":25,"weekday":"월","is_sunday":false,"chapters":3,"label":"출 29-31"},{"date":"2027-01-26","month":1,"day":26,"weekday":"화","is_sunday":false,"chapters":4,"label":"출 32-35"},{"date":"2027-01-27","month":1,"day":27,"weekday":"수","is_sunday":false,"chapters":3,"label":"출 36-38"},{"date":"2027-01-28","month":1,"day":28,"weekday":"목","is_sunday":false,"chapters":3,"label":"출 39-40 · 레 1"},{"date":"2027-01-29","month":1,"day":29,"weekday":"금","is_sunday":false,"chapters":3,"label":"레 2-4"},{"date":"2027-01-30","month":1,"day":30,"weekday":"토","is_sunday":false,"chapters":4,"label":"레 5-8"},{"date":"2027-01-31","month":1,"day":31,"weekday":"일","is_sunday":true,"chapters":3,"label":"레 9-11"},{"date":"2027-02-01","month":2,"day":1,"weekday":"월","is_sunday":false,"chapters":3,"label":"레 12-14"},{"date":"2027-02-02","month":2,"day":2,"weekday":"화","is_sunday":false,"chapters":3,"label":"레 15-17"},{"date":"2027-02-03","month":2,"day":3,"weekday":"수","is_sunday":false,"chapters":4,"label":"레 18-21"},{"date":"2027-02-04","month":2,"day":4,"weekday":"목","is_sunday":false,"chapters":3,"label":"레 22-24"},{"date":"2027-02-05","month":2,"day":5,"weekday":"금","is_sunday":false,"chapters":3,"label":"레 25-27"},{"date":"2027-02-06","month":2,"day":6,"weekday":"토","is_sunday":false,"chapters":4,"label":"민 1-4"},{"date":"2027-02-07","month":2,"day":7,"weekday":"일","is_sunday":true,"chapters":3,"label":"민 5-7"},{"date":"2027-02-08","month":2,"day":8,"weekday":"월","is_sunday":false,"chapters":3,"label":"민 8-10"},{"date":"2027-02-09","month":2,"day":9,"weekday":"화","is_sunday":false,"chapters":3,"label":"민 11-13"},{"date":"2027-02-10","month":2,"day":10,"weekday":"수","is_sunday":false,"chapters":4,"label":"민 14-17"},{"date":"2027-02-11","month":2,"day":11,"weekday":"목","is_sunday":false,"chapters":3,"label":"민 18-20"},{"date":"2027-02-12","month":2,"day":12,"weekday":"금","is_sunday":false,"chapters":3,"label":"민 21-23"},{"date":"2027-02-13","month":2,"day":13,"weekday":"토","is_sunday":false,"chapters":3,"label":"민 24-26"},{"date":"2027-02-14","month":2,"day":14,"weekday":"일","is_sunday":true,"chapters":4,"label":"민 27-30"},{"date":"2027-02-15","month":2,"day":15,"weekday":"월","is_sunday":false,"chapters":3,"label":"민 31-33"},{"date":"2027-02-16","month":2,"day":16,"weekday":"화","is_sunday":false,"chapters":3,"label":"민 34-36"},{"date":"2027-02-17","month":2,"day":17,"weekday":"수","is_sunday":false,"chapters":3,"label":"신 1-3"},{"date":"2027-02-18","month":2,"day":18,"weekday":"목","is_sunday":false,"chapters":4,"label":"신 4-7"},{"date":"2027-02-19","month":2,"day":19,"weekday":"금","is_sunday":false,"chapters":3,"label":"신 8-10"},{"date":"2027-02-20","month":2,"day":20,"weekday":"토","is_sunday":false,"chapters":3,"label":"신 11-13"},{"date":"2027-02-21","month":2,"day":21,"weekday":"일","is_sunday":true,"chapters":3,"label":"신 14-16"},{"date":"2027-02-22","month":2,"day":22,"weekday":"월","is_sunday":false,"chapters":4,"label":"신 17-20"},{"date":"2027-02-23","month":2,"day":23,"weekday":"화","is_sunday":false,"chapters":3,"label":"신 21-23"},{"date":"2027-02-24","month":2,"day":24,"weekday":"수","is_sunday":false,"chapters":3,"label":"신 24-26"},{"date":"2027-02-25","month":2,"day":25,"weekday":"목","is_sunday":false,"chapters":3,"label":"신 27-29"},{"date":"2027-02-26","month":2,"day":26,"weekday":"금","is_sunday":false,"chapters":4,"label":"신 30-33"},{"date":"2027-02-27","month":2,"day":27,"weekday":"토","is_sunday":false,"chapters":3,"label":"신 34 · 수 1-2"},{"date":"2027-02-28","month":2,"day":28,"weekday":"일","is_sunday":true,"chapters":3,"label":"수 3-5"},{"date":"2027-03-01","month":3,"day":1,"weekday":"월","is_sunday":false,"chapters":3,"label":"수 6-8"},{"date":"2027-03-02","month":3,"day":2,"weekday":"화","is_sunday":false,"chapters":4,"label":"수 9-12"},{"date":"2027-03-03","month":3,"day":3,"weekday":"수","is_sunday":false,"chapters":3,"label":"수 13-15"},{"date":"2027-03-04","month":3,"day":4,"weekday":"목","is_sunday":false,"chapters":3,"label":"수 16-18"},{"date":"2027-03-05","month":3,"day":5,"weekday":"금","is_sunday":false,"chapters":3,"label":"수 19-21"},{"date":"2027-03-06","month":3,"day":6,"weekday":"토","is_sunday":false,"chapters":4,"label":"수 22-24 · 삿 1"},{"date":"2027-03-07","month":3,"day":7,"weekday":"일","is_sunday":true,"chapters":3,"label":"삿 2-4"},{"date":"2027-03-08","month":3,"day":8,"weekday":"월","is_sunday":false,"chapters":3,"label":"삿 5-7"},{"date":"2027-03-09","month":3,"day":9,"weekday":"화","is_sunday":false,"chapters":4,"label":"삿 8-11"},{"date":"2027-03-10","month":3,"day":10,"weekday":"수","is_sunday":false,"chapters":3,"label":"삿 12-14"},{"date":"2027-03-11","month":3,"day":11,"weekday":"목","is_sunday":false,"chapters":3,"label":"삿 15-17"},{"date":"2027-03-12","month":3,"day":12,"weekday":"금","is_sunday":false,"chapters":3,"label":"삿 18-20"},{"date":"2027-03-13","month":3,"day":13,"weekday":"토","is_sunday":false,"chapters":4,"label":"삿 21 · 룻 1-3"},{"date":"2027-03-14","month":3,"day":14,"weekday":"일","is_sunday":true,"chapters":3,"label":"룻 4 · 삼상 1-2"},{"date":"2027-03-15","month":3,"day":15,"weekday":"월","is_sunday":false,"chapters":3,"label":"삼상 3-5"},{"date":"2027-03-16","month":3,"day":16,"weekday":"화","is_sunday":false,"chapters":3,"label":"삼상 6-8"},{"date":"2027-03-17","month":3,"day":17,"weekday":"수","is_sunday":false,"chapters":4,"label":"삼상 9-12"},{"date":"2027-03-18","month":3,"day":18,"weekday":"목","is_sunday":false,"chapters":3,"label":"삼상 13-15"},{"date":"2027-03-19","month":3,"day":19,"weekday":"금","is_sunday":false,"chapters":3,"label":"삼상 16-18"},{"date":"2027-03-20","month":3,"day":20,"weekday":"토","is_sunday":false,"chapters":3,"label":"삼상 19-21"},{"date":"2027-03-21","month":3,"day":21,"weekday":"일","is_sunday":true,"chapters":4,"label":"삼상 22-25"},{"date":"2027-03-22","month":3,"day":22,"weekday":"월","is_sunday":false,"chapters":3,"label":"삼상 26-28"},{"date":"2027-03-23","month":3,"day":23,"weekday":"화","is_sunday":false,"chapters":3,"label":"삼상 29-31"},{"date":"2027-03-24","month":3,"day":24,"weekday":"수","is_sunday":false,"chapters":3,"label":"삼하 1-3"},{"date":"2027-03-25","month":3,"day":25,"weekday":"목","is_sunday":false,"chapters":4,"label":"삼하 4-7"},{"date":"2027-03-26","month":3,"day":26,"weekday":"금","is_sunday":false,"chapters":3,"label":"삼하 8-10"},{"date":"2027-03-27","month":3,"day":27,"weekday":"토","is_sunday":false,"chapters":3,"label":"삼하 11-13"},{"date":"2027-03-28","month":3,"day":28,"weekday":"일","is_sunday":true,"chapters":3,"label":"삼하 14-16"},{"date":"2027-03-29","month":3,"day":29,"weekday":"월","is_sunday":false,"chapters":4,"label":"삼하 17-20"},{"date":"2027-03-30","month":3,"day":30,"weekday":"화","is_sunday":false,"chapters":3,"label":"삼하 21-23"},{"date":"2027-03-31","month":3,"day":31,"weekday":"수","is_sunday":false,"chapters":3,"label":"삼하 24 · 왕상 1-2"},{"date":"2027-04-01","month":4,"day":1,"weekday":"목","is_sunday":false,"chapters":3,"label":"왕상 3-5"},{"date":"2027-04-02","month":4,"day":2,"weekday":"금","is_sunday":false,"chapters":4,"label":"왕상 6-9"},{"date":"2027-04-03","month":4,"day":3,"weekday":"토","is_sunday":false,"chapters":3,"label":"왕상 10-12"},{"date":"2027-04-04","month":4,"day":4,"weekday":"일","is_sunday":true,"chapters":3,"label":"왕상 13-15"},{"date":"2027-04-05","month":4,"day":5,"weekday":"월","is_sunday":false,"chapters":3,"label":"왕상 16-18"},{"date":"2027-04-06","month":4,"day":6,"weekday":"화","is_sunday":false,"chapters":4,"label":"왕상 19-22"},{"date":"2027-04-07","month":4,"day":7,"weekday":"수","is_sunday":false,"chapters":3,"label":"왕하 1-3"},{"date":"2027-04-08","month":4,"day":8,"weekday":"목","is_sunday":false,"chapters":3,"label":"왕하 4-6"},{"date":"2027-04-09","month":4,"day":9,"weekday":"금","is_sunday":false,"chapters":3,"label":"왕하 7-9"},{"date":"2027-04-10","month":4,"day":10,"weekday":"토","is_sunday":false,"chapters":4,"label":"왕하 10-13"},{"date":"2027-04-11","month":4,"day":11,"weekday":"일","is_sunday":true,"chapters":3,"label":"왕하 14-16"},{"date":"2027-04-12","month":4,"day":12,"weekday":"월","is_sunday":false,"chapters":3,"label":"왕하 17-19"},{"date":"2027-04-13","month":4,"day":13,"weekday":"화","is_sunday":false,"chapters":4,"label":"왕하 20-23"},{"date":"2027-04-14","month":4,"day":14,"weekday":"수","is_sunday":false,"chapters":3,"label":"왕하 24-25 · 대상 1"},{"date":"2027-04-15","month":4,"day":15,"weekday":"목","is_sunday":false,"chapters":3,"label":"대상 2-4"},{"date":"2027-04-16","month":4,"day":16,"weekday":"금","is_sunday":false,"chapters":3,"label":"대상 5-7"},{"date":"2027-04-17","month":4,"day":17,"weekday":"토","is_sunday":false,"chapters":4,"label":"대상 8-11"},{"date":"2027-04-18","month":4,"day":18,"weekday":"일","is_sunday":true,"chapters":3,"label":"대상 12-14"},{"date":"2027-04-19","month":4,"day":19,"weekday":"월","is_sunday":false,"chapters":3,"label":"대상 15-17"},{"date":"2027-04-20","month":4,"day":20,"weekday":"화","is_sunday":false,"chapters":3,"label":"대상 18-20"},{"date":"2027-04-21","month":4,"day":21,"weekday":"수","is_sunday":false,"chapters":4,"label":"대상 21-24"},{"date":"2027-04-22","month":4,"day":22,"weekday":"목","is_sunday":false,"chapters":3,"label":"대상 25-27"},{"date":"2027-04-23","month":4,"day":23,"weekday":"금","is_sunday":false,"chapters":3,"label":"대상 28-29 · 대하 1"},{"date":"2027-04-24","month":4,"day":24,"weekday":"토","is_sunday":false,"chapters":3,"label":"대하 2-4"},{"date":"2027-04-25","month":4,"day":25,"weekday":"일","is_sunday":true,"chapters":4,"label":"대하 5-8"},{"date":"2027-04-26","month":4,"day":26,"weekday":"월","is_sunday":false,"chapters":3,"label":"대하 9-11"},{"date":"2027-04-27","month":4,"day":27,"weekday":"화","is_sunday":false,"chapters":3,"label":"대하 12-14"},{"date":"2027-04-28","month":4,"day":28,"weekday":"수","is_sunday":false,"chapters":3,"label":"대하 15-17"},{"date":"2027-04-29","month":4,"day":29,"weekday":"목","is_sunday":false,"chapters":4,"label":"대하 18-21"},{"date":"2027-04-30","month":4,"day":30,"weekday":"금","is_sunday":false,"chapters":3,"label":"대하 22-24"},{"date":"2027-05-01","month":5,"day":1,"weekday":"토","is_sunday":false,"chapters":3,"label":"대하 25-27"},{"date":"2027-05-02","month":5,"day":2,"weekday":"일","is_sunday":true,"chapters":3,"label":"대하 28-30"},{"date":"2027-05-03","month":5,"day":3,"weekday":"월","is_sunday":false,"chapters":4,"label":"대하 31-34"},{"date":"2027-05-04","month":5,"day":4,"weekday":"화","is_sunday":false,"chapters":3,"label":"대하 35-36 · 스 1"},{"date":"2027-05-05","month":5,"day":5,"weekday":"수","is_sunday":false,"chapters":3,"label":"스 2-4"},{"date":"2027-05-06","month":5,"day":6,"weekday":"목","is_sunday":false,"chapters":3,"label":"스 5-7"},{"date":"2027-05-07","month":5,"day":7,"weekday":"금","is_sunday":false,"chapters":4,"label":"스 8-10 · 느 1"},{"date":"2027-05-08","month":5,"day":8,"weekday":"토","is_sunday":false,"chapters":3,"label":"느 2-4"},{"date":"2027-05-09","month":5,"day":9,"weekday":"일","is_sunday":true,"chapters":3,"label":"느 5-7"},{"date":"2027-05-10","month":5,"day":10,"weekday":"월","is_sunday":false,"chapters":3,"label":"느 8-10"},{"date":"2027-05-11","month":5,"day":11,"weekday":"화","is_sunday":false,"chapters":4,"label":"느 11-13 · 에 1"},{"date":"2027-05-12","month":5,"day":12,"weekday":"수","is_sunday":false,"chapters":3,"label":"에 2-4"},{"date":"2027-05-13","month":5,"day":13,"weekday":"목","is_sunday":false,"chapters":3,"label":"에 5-7"},{"date":"2027-05-14","month":5,"day":14,"weekday":"금","is_sunday":false,"chapters":4,"label":"에 8-10 · 욥 1"},{"date":"2027-05-15","month":5,"day":15,"weekday":"토","is_sunday":false,"chapters":3,"label":"욥 2-4"},{"date":"2027-05-16","month":5,"day":16,"weekday":"일","is_sunday":true,"chapters":3,"label":"욥 5-7"},{"date":"2027-05-17","month":5,"day":17,"weekday":"월","is_sunday":false,"chapters":3,"label":"욥 8-10"},{"date":"2027-05-18","month":5,"day":18,"weekday":"화","is_sunday":false,"chapters":4,"label":"욥 11-14"},{"date":"2027-05-19","month":5,"day":19,"weekday":"수","is_sunday":false,"chapters":3,"label":"욥 15-17"},{"date":"2027-05-20","month":5,"day":20,"weekday":"목","is_sunday":false,"chapters":3,"label":"욥 18-20"},{"date":"2027-05-21","month":5,"day":21,"weekday":"금","is_sunday":false,"chapters":3,"label":"욥 21-23"},{"date":"2027-05-22","month":5,"day":22,"weekday":"토","is_sunday":false,"chapters":4,"label":"욥 24-27"},{"date":"2027-05-23","month":5,"day":23,"weekday":"일","is_sunday":true,"chapters":3,"label":"욥 28-30"},{"date":"2027-05-24","month":5,"day":24,"weekday":"월","is_sunday":false,"chapters":3,"label":"욥 31-33"},{"date":"2027-05-25","month":5,"day":25,"weekday":"화","is_sunday":false,"chapters":3,"label":"욥 34-36"},{"date":"2027-05-26","month":5,"day":26,"weekday":"수","is_sunday":false,"chapters":4,"label":"욥 37-40"},{"date":"2027-05-27","month":5,"day":27,"weekday":"목","is_sunday":false,"chapters":3,"label":"욥 41-42 · 시 1"},{"date":"2027-05-28","month":5,"day":28,"weekday":"금","is_sunday":false,"chapters":3,"label":"시 2-4"},{"date":"2027-05-29","month":5,"day":29,"weekday":"토","is_sunday":false,"chapters":3,"label":"시 5-7"},{"date":"2027-05-30","month":5,"day":30,"weekday":"일","is_sunday":true,"chapters":4,"label":"시 8-11"},{"date":"2027-05-31","month":5,"day":31,"weekday":"월","is_sunday":false,"chapters":3,"label":"시 12-14"},{"date":"2027-06-01","month":6,"day":1,"weekday":"화","is_sunday":false,"chapters":3,"label":"시 15-17"},{"date":"2027-06-02","month":6,"day":2,"weekday":"수","is_sunday":false,"chapters":3,"label":"시 18-20"},{"date":"2027-06-03","month":6,"day":3,"weekday":"목","is_sunday":false,"chapters":4,"label":"시 21-24"},{"date":"2027-06-04","month":6,"day":4,"weekday":"금","is_sunday":false,"chapters":3,"label":"시 25-27"},{"date":"2027-06-05","month":6,"day":5,"weekday":"토","is_sunday":false,"chapters":3,"label":"시 28-30"},{"date":"2027-06-06","month":6,"day":6,"weekday":"일","is_sunday":true,"chapters":3,"label":"시 31-33"},{"date":"2027-06-07","month":6,"day":7,"weekday":"월","is_sunday":false,"chapters":4,"label":"시 34-37"},{"date":"2027-06-08","month":6,"day":8,"weekday":"화","is_sunday":false,"chapters":3,"label":"시 38-40"},{"date":"2027-06-09","month":6,"day":9,"weekday":"수","is_sunday":false,"chapters":3,"label":"시 41-43"},{"date":"2027-06-10","month":6,"day":10,"weekday":"목","is_sunday":false,"chapters":3,"label":"시 44-46"},{"date":"2027-06-11","month":6,"day":11,"weekday":"금","is_sunday":false,"chapters":4,"label":"시 47-50"},{"date":"2027-06-12","month":6,"day":12,"weekday":"토","is_sunday":false,"chapters":3,"label":"시 51-53"},{"date":"2027-06-13","month":6,"day":13,"weekday":"일","is_sunday":true,"chapters":3,"label":"시 54-56"},{"date":"2027-06-14","month":6,"day":14,"weekday":"월","is_sunday":false,"chapters":3,"label":"시 57-59"},{"date":"2027-06-15","month":6,"day":15,"weekday":"화","is_sunday":false,"chapters":4,"label":"시 60-63"},{"date":"2027-06-16","month":6,"day":16,"weekday":"수","is_sunday":false,"chapters":3,"label":"시 64-66"},{"date":"2027-06-17","month":6,"day":17,"weekday":"목","is_sunday":false,"chapters":3,"label":"시 67-69"},{"date":"2027-06-18","month":6,"day":18,"weekday":"금","is_sunday":false,"chapters":4,"label":"시 70-73"},{"date":"2027-06-19","month":6,"day":19,"weekday":"토","is_sunday":false,"chapters":3,"label":"시 74-76"},{"date":"2027-06-20","month":6,"day":20,"weekday":"일","is_sunday":true,"chapters":3,"label":"시 77-79"},{"date":"2027-06-21","month":6,"day":21,"weekday":"월","is_sunday":false,"chapters":3,"label":"시 80-82"},{"date":"2027-06-22","month":6,"day":22,"weekday":"화","is_sunday":false,"chapters":4,"label":"시 83-86"},{"date":"2027-06-23","month":6,"day":23,"weekday":"수","is_sunday":false,"chapters":3,"label":"시 87-89"},{"date":"2027-06-24","month":6,"day":24,"weekday":"목","is_sunday":false,"chapters":3,"label":"시 90-92"},{"date":"2027-06-25","month":6,"day":25,"weekday":"금","is_sunday":false,"chapters":3,"label":"시 93-95"},{"date":"2027-06-26","month":6,"day":26,"weekday":"토","is_sunday":false,"chapters":4,"label":"시 96-99"},{"date":"2027-06-27","month":6,"day":27,"weekday":"일","is_sunday":true,"chapters":3,"label":"시 100-102"},{"date":"2027-06-28","month":6,"day":28,"weekday":"월","is_sunday":false,"chapters":3,"label":"시 103-105"},{"date":"2027-06-29","month":6,"day":29,"weekday":"화","is_sunday":false,"chapters":3,"label":"시 106-108"},{"date":"2027-06-30","month":6,"day":30,"weekday":"수","is_sunday":false,"chapters":4,"label":"시 109-112"},{"date":"2027-07-01","month":7,"day":1,"weekday":"목","is_sunday":false,"chapters":3,"label":"시 113-115"},{"date":"2027-07-02","month":7,"day":2,"weekday":"금","is_sunday":false,"chapters":3,"label":"시 116-118"},{"date":"2027-07-03","month":7,"day":3,"weekday":"토","is_sunday":false,"chapters":3,"label":"시 119-121"},{"date":"2027-07-04","month":7,"day":4,"weekday":"일","is_sunday":true,"chapters":4,"label":"시 122-125"},{"date":"2027-07-05","month":7,"day":5,"weekday":"월","is_sunday":false,"chapters":3,"label":"시 126-128"},{"date":"2027-07-06","month":7,"day":6,"weekday":"화","is_sunday":false,"chapters":3,"label":"시 129-131"},{"date":"2027-07-07","month":7,"day":7,"weekday":"수","is_sunday":false,"chapters":3,"label":"시 132-134"},{"date":"2027-07-08","month":7,"day":8,"weekday":"목","is_sunday":false,"chapters":4,"label":"시 135-138"},{"date":"2027-07-09","month":7,"day":9,"weekday":"금","is_sunday":false,"chapters":3,"label":"시 139-141"},{"date":"2027-07-10","month":7,"day":10,"weekday":"토","is_sunday":false,"chapters":3,"label":"시 142-144"},{"date":"2027-07-11","month":7,"day":11,"weekday":"일","is_sunday":true,"chapters":3,"label":"시 145-147"},{"date":"2027-07-12","month":7,"day":12,"weekday":"월","is_sunday":false,"chapters":4,"label":"시 148-150 · 잠 1"},{"date":"2027-07-13","month":7,"day":13,"weekday":"화","is_sunday":false,"chapters":3,"label":"잠 2-4"},{"date":"2027-07-14","month":7,"day":14,"weekday":"수","is_sunday":false,"chapters":3,"label":"잠 5-7"},{"date":"2027-07-15","month":7,"day":15,"weekday":"목","is_sunday":false,"chapters":3,"label":"잠 8-10"},{"date":"2027-07-16","month":7,"day":16,"weekday":"금","is_sunday":false,"chapters":4,"label":"잠 11-14"},{"date":"2027-07-17","month":7,"day":17,"weekday":"토","is_sunday":false,"chapters":3,"label":"잠 15-17"},{"date":"2027-07-18","month":7,"day":18,"weekday":"일","is_sunday":true,"chapters":3,"label":"잠 18-20"},{"date":"2027-07-19","month":7,"day":19,"weekday":"월","is_sunday":false,"chapters":4,"label":"잠 21-24"},{"date":"2027-07-20","month":7,"day":20,"weekday":"화","is_sunday":false,"chapters":3,"label":"잠 25-27"},{"date":"2027-07-21","month":7,"day":21,"weekday":"수","is_sunday":false,"chapters":3,"label":"잠 28-30"},{"date":"2027-07-22","month":7,"day":22,"weekday":"목","is_sunday":false,"chapters":3,"label":"잠 31 · 전 1-2"},{"date":"2027-07-23","month":7,"day":23,"weekday":"금","is_sunday":false,"chapters":4,"label":"전 3-6"},{"date":"2027-07-24","month":7,"day":24,"weekday":"토","is_sunday":false,"chapters":3,"label":"전 7-9"},{"date":"2027-07-25","month":7,"day":25,"weekday":"일","is_sunday":true,"chapters":3,"label":"전 10-12"},{"date":"2027-07-26","month":7,"day":26,"weekday":"월","is_sunday":false,"chapters":3,"label":"아 1-3"},{"date":"2027-07-27","month":7,"day":27,"weekday":"화","is_sunday":false,"chapters":4,"label":"아 4-7"},{"date":"2027-07-28","month":7,"day":28,"weekday":"수","is_sunday":false,"chapters":3,"label":"아 8 · 사 1-2"},{"date":"2027-07-29","month":7,"day":29,"weekday":"목","is_sunday":false,"chapters":3,"label":"사 3-5"},{"date":"2027-07-30","month":7,"day":30,"weekday":"금","is_sunday":false,"chapters":3,"label":"사 6-8"},{"date":"2027-07-31","month":7,"day":31,"weekday":"토","is_sunday":false,"chapters":4,"label":"사 9-12"},{"date":"2027-08-01","month":8,"day":1,"weekday":"일","is_sunday":true,"chapters":3,"label":"사 13-15"},{"date":"2027-08-02","month":8,"day":2,"weekday":"월","is_sunday":false,"chapters":3,"label":"사 16-18"},{"date":"2027-08-03","month":8,"day":3,"weekday":"화","is_sunday":false,"chapters":3,"label":"사 19-21"},{"date":"2027-08-04","month":8,"day":4,"weekday":"수","is_sunday":false,"chapters":4,"label":"사 22-25"},{"date":"2027-08-05","month":8,"day":5,"weekday":"목","is_sunday":false,"chapters":3,"label":"사 26-28"},{"date":"2027-08-06","month":8,"day":6,"weekday":"금","is_sunday":false,"chapters":3,"label":"사 29-31"},{"date":"2027-08-07","month":8,"day":7,"weekday":"토","is_sunday":false,"chapters":3,"label":"사 32-34"},{"date":"2027-08-08","month":8,"day":8,"weekday":"일","is_sunday":true,"chapters":4,"label":"사 35-38"},{"date":"2027-08-09","month":8,"day":9,"weekday":"월","is_sunday":false,"chapters":3,"label":"사 39-41"},{"date":"2027-08-10","month":8,"day":10,"weekday":"화","is_sunday":false,"chapters":3,"label":"사 42-44"},{"date":"2027-08-11","month":8,"day":11,"weekday":"수","is_sunday":false,"chapters":3,"label":"사 45-47"},{"date":"2027-08-12","month":8,"day":12,"weekday":"목","is_sunday":false,"chapters":4,"label":"사 48-51"},{"date":"2027-08-13","month":8,"day":13,"weekday":"금","is_sunday":false,"chapters":3,"label":"사 52-54"},{"date":"2027-08-14","month":8,"day":14,"weekday":"토","is_sunday":false,"chapters":3,"label":"사 55-57"},{"date":"2027-08-15","month":8,"day":15,"weekday":"일","is_sunday":true,"chapters":3,"label":"사 58-60"},{"date":"2027-08-16","month":8,"day":16,"weekday":"월","is_sunday":false,"chapters":4,"label":"사 61-64"},{"date":"2027-08-17","month":8,"day":17,"weekday":"화","is_sunday":false,"chapters":3,"label":"사 65-66 · 렘 1"},{"date":"2027-08-18","month":8,"day":18,"weekday":"수","is_sunday":false,"chapters":3,"label":"렘 2-4"},{"date":"2027-08-19","month":8,"day":19,"weekday":"목","is_sunday":false,"chapters":3,"label":"렘 5-7"},{"date":"2027-08-20","month":8,"day":20,"weekday":"금","is_sunday":false,"chapters":4,"label":"렘 8-11"},{"date":"2027-08-21","month":8,"day":21,"weekday":"토","is_sunday":false,"chapters":3,"label":"렘 12-14"},{"date":"2027-08-22","month":8,"day":22,"weekday":"일","is_sunday":true,"chapters":3,"label":"렘 15-17"},{"date":"2027-08-23","month":8,"day":23,"weekday":"월","is_sunday":false,"chapters":4,"label":"렘 18-21"},{"date":"2027-08-24","month":8,"day":24,"weekday":"화","is_sunday":false,"chapters":3,"label":"렘 22-24"},{"date":"2027-08-25","month":8,"day":25,"weekday":"수","is_sunday":false,"chapters":3,"label":"렘 25-27"},{"date":"2027-08-26","month":8,"day":26,"weekday":"목","is_sunday":false,"chapters":3,"label":"렘 28-30"},{"date":"2027-08-27","month":8,"day":27,"weekday":"금","is_sunday":false,"chapters":4,"label":"렘 31-34"},{"date":"2027-08-28","month":8,"day":28,"weekday":"토","is_sunday":false,"chapters":3,"label":"렘 35-37"},{"date":"2027-08-29","month":8,"day":29,"weekday":"일","is_sunday":true,"chapters":3,"label":"렘 38-40"},{"date":"2027-08-30","month":8,"day":30,"weekday":"월","is_sunday":false,"chapters":3,"label":"렘 41-43"},{"date":"2027-08-31","month":8,"day":31,"weekday":"화","is_sunday":false,"chapters":4,"label":"렘 44-47"},{"date":"2027-09-01","month":9,"day":1,"weekday":"수","is_sunday":false,"chapters":3,"label":"렘 48-50"},{"date":"2027-09-02","month":9,"day":2,"weekday":"목","is_sunday":false,"chapters":3,"label":"렘 51-52 · 애 1"},{"date":"2027-09-03","month":9,"day":3,"weekday":"금","is_sunday":false,"chapters":3,"label":"애 2-4"},{"date":"2027-09-04","month":9,"day":4,"weekday":"토","is_sunday":false,"chapters":4,"label":"애 5 · 겔 1-3"},{"date":"2027-09-05","month":9,"day":5,"weekday":"일","is_sunday":true,"chapters":3,"label":"겔 4-6"},{"date":"2027-09-06","month":9,"day":6,"weekday":"월","is_sunday":false,"chapters":3,"label":"겔 7-9"},{"date":"2027-09-07","month":9,"day":7,"weekday":"화","is_sunday":false,"chapters":3,"label":"겔 10-12"},{"date":"2027-09-08","month":9,"day":8,"weekday":"수","is_sunday":false,"chapters":4,"label":"겔 13-16"},{"date":"2027-09-09","month":9,"day":9,"weekday":"목","is_sunday":false,"chapters":3,"label":"겔 17-19"},{"date":"2027-09-10","month":9,"day":10,"weekday":"금","is_sunday":false,"chapters":3,"label":"겔 20-22"},{"date":"2027-09-11","month":9,"day":11,"weekday":"토","is_sunday":false,"chapters":3,"label":"겔 23-25"},{"date":"2027-09-12","month":9,"day":12,"weekday":"일","is_sunday":true,"chapters":4,"label":"겔 26-29"},{"date":"2027-09-13","month":9,"day":13,"weekday":"월","is_sunday":false,"chapters":3,"label":"겔 30-32"},{"date":"2027-09-14","month":9,"day":14,"weekday":"화","is_sunday":false,"chapters":3,"label":"겔 33-35"},{"date":"2027-09-15","month":9,"day":15,"weekday":"수","is_sunday":false,"chapters":3,"label":"겔 36-38"},{"date":"2027-09-16","month":9,"day":16,"weekday":"목","is_sunday":false,"chapters":4,"label":"겔 39-42"},{"date":"2027-09-17","month":9,"day":17,"weekday":"금","is_sunday":false,"chapters":3,"label":"겔 43-45"},{"date":"2027-09-18","month":9,"day":18,"weekday":"토","is_sunday":false,"chapters":3,"label":"겔 46-48"},{"date":"2027-09-19","month":9,"day":19,"weekday":"일","is_sunday":true,"chapters":3,"label":"단 1-3"},{"date":"2027-09-20","month":9,"day":20,"weekday":"월","is_sunday":false,"chapters":4,"label":"단 4-7"},{"date":"2027-09-21","month":9,"day":21,"weekday":"화","is_sunday":false,"chapters":3,"label":"단 8-10"},{"date":"2027-09-22","month":9,"day":22,"weekday":"수","is_sunday":false,"chapters":3,"label":"단 11-12 · 호 1"},{"date":"2027-09-23","month":9,"day":23,"weekday":"목","is_sunday":false,"chapters":4,"label":"호 2-5"},{"date":"2027-09-24","month":9,"day":24,"weekday":"금","is_sunday":false,"chapters":3,"label":"호 6-8"},{"date":"2027-09-25","month":9,"day":25,"weekday":"토","is_sunday":false,"chapters":3,"label":"호 9-11"},{"date":"2027-09-26","month":9,"day":26,"weekday":"일","is_sunday":true,"chapters":3,"label":"호 12-14"},{"date":"2027-09-27","month":9,"day":27,"weekday":"월","is_sunday":false,"chapters":4,"label":"욜 1-3 · 암 1"},{"date":"2027-09-28","month":9,"day":28,"weekday":"화","is_sunday":false,"chapters":3,"label":"암 2-4"},{"date":"2027-09-29","month":9,"day":29,"weekday":"수","is_sunday":false,"chapters":3,"label":"암 5-7"},{"date":"2027-09-30","month":9,"day":30,"weekday":"목","is_sunday":false,"chapters":3,"label":"암 8-9 · 옵 1"},{"date":"2027-10-01","month":10,"day":1,"weekday":"금","is_sunday":false,"chapters":4,"label":"욘 1-4"},{"date":"2027-10-02","month":10,"day":2,"weekday":"토","is_sunday":false,"chapters":3,"label":"미 1-3"},{"date":"2027-10-03","month":10,"day":3,"weekday":"일","is_sunday":true,"chapters":3,"label":"미 4-6"},{"date":"2027-10-04","month":10,"day":4,"weekday":"월","is_sunday":false,"chapters":3,"label":"미 7 · 나 1-2"},{"date":"2027-10-05","month":10,"day":5,"weekday":"화","is_sunday":false,"chapters":4,"label":"나 3 · 합 1-3"},{"date":"2027-10-06","month":10,"day":6,"weekday":"수","is_sunday":false,"chapters":3,"label":"습 1-3"},{"date":"2027-10-07","month":10,"day":7,"weekday":"목","is_sunday":false,"chapters":3,"label":"학 1-2 · 슥 1"},{"date":"2027-10-08","month":10,"day":8,"weekday":"금","is_sunday":false,"chapters":3,"label":"슥 2-4"},{"date":"2027-10-09","month":10,"day":9,"weekday":"토","is_sunday":false,"chapters":4,"label":"슥 5-8"},{"date":"2027-10-10","month":10,"day":10,"weekday":"일","is_sunday":true,"chapters":3,"label":"슥 9-11"},{"date":"2027-10-11","month":10,"day":11,"weekday":"월","is_sunday":false,"chapters":3,"label":"슥 12-14"},{"date":"2027-10-12","month":10,"day":12,"weekday":"화","is_sunday":false,"chapters":3,"label":"말 1-3"},{"date":"2027-10-13","month":10,"day":13,"weekday":"수","is_sunday":false,"chapters":4,"label":"말 4 · 마 1-3"},{"date":"2027-10-14","month":10,"day":14,"weekday":"목","is_sunday":false,"chapters":3,"label":"마 4-6"},{"date":"2027-10-15","month":10,"day":15,"weekday":"금","is_sunday":false,"chapters":3,"label":"마 7-9"},{"date":"2027-10-16","month":10,"day":16,"weekday":"토","is_sunday":false,"chapters":3,"label":"마 10-12"},{"date":"2027-10-17","month":10,"day":17,"weekday":"일","is_sunday":true,"chapters":4,"label":"마 13-16"},{"date":"2027-10-18","month":10,"day":18,"weekday":"월","is_sunday":false,"chapters":3,"label":"마 17-19"},{"date":"2027-10-19","month":10,"day":19,"weekday":"화","is_sunday":false,"chapters":3,"label":"마 20-22"},{"date":"2027-10-20","month":10,"day":20,"weekday":"수","is_sunday":false,"chapters":3,"label":"마 23-25"},{"date":"2027-10-21","month":10,"day":21,"weekday":"목","is_sunday":false,"chapters":4,"label":"마 26-28 · 막 1"},{"date":"2027-10-22","month":10,"day":22,"weekday":"금","is_sunday":false,"chapters":3,"label":"막 2-4"},{"date":"2027-10-23","month":10,"day":23,"weekday":"토","is_sunday":false,"chapters":3,"label":"막 5-7"},{"date":"2027-10-24","month":10,"day":24,"weekday":"일","is_sunday":true,"chapters":3,"label":"막 8-10"},{"date":"2027-10-25","month":10,"day":25,"weekday":"월","is_sunday":false,"chapters":4,"label":"막 11-14"},{"date":"2027-10-26","month":10,"day":26,"weekday":"화","is_sunday":false,"chapters":3,"label":"막 15-16 · 눅 1"},{"date":"2027-10-27","month":10,"day":27,"weekday":"수","is_sunday":false,"chapters":3,"label":"눅 2-4"},{"date":"2027-10-28","month":10,"day":28,"weekday":"목","is_sunday":false,"chapters":4,"label":"눅 5-8"},{"date":"2027-10-29","month":10,"day":29,"weekday":"금","is_sunday":false,"chapters":3,"label":"눅 9-11"},{"date":"2027-10-30","month":10,"day":30,"weekday":"토","is_sunday":false,"chapters":3,"label":"눅 12-14"},{"date":"2027-10-31","month":10,"day":31,"weekday":"일","is_sunday":true,"chapters":3,"label":"눅 15-17"},{"date":"2027-11-01","month":11,"day":1,"weekday":"월","is_sunday":false,"chapters":4,"label":"눅 18-21"},{"date":"2027-11-02","month":11,"day":2,"weekday":"화","is_sunday":false,"chapters":3,"label":"눅 22-24"},{"date":"2027-11-03","month":11,"day":3,"weekday":"수","is_sunday":false,"chapters":3,"label":"요 1-3"},{"date":"2027-11-04","month":11,"day":4,"weekday":"목","is_sunday":false,"chapters":3,"label":"요 4-6"},{"date":"2027-11-05","month":11,"day":5,"weekday":"금","is_sunday":false,"chapters":4,"label":"요 7-10"},{"date":"2027-11-06","month":11,"day":6,"weekday":"토","is_sunday":false,"chapters":3,"label":"요 11-13"},{"date":"2027-11-07","month":11,"day":7,"weekday":"일","is_sunday":true,"chapters":3,"label":"요 14-16"},{"date":"2027-11-08","month":11,"day":8,"weekday":"월","is_sunday":false,"chapters":3,"label":"요 17-19"},{"date":"2027-11-09","month":11,"day":9,"weekday":"화","is_sunday":false,"chapters":4,"label":"요 20-21 · 행 1-2"},{"date":"2027-11-10","month":11,"day":10,"weekday":"수","is_sunday":false,"chapters":3,"label":"행 3-5"},{"date":"2027-11-11","month":11,"day":11,"weekday":"목","is_sunday":false,"chapters":3,"label":"행 6-8"},{"date":"2027-11-12","month":11,"day":12,"weekday":"금","is_sunday":false,"chapters":3,"label":"행 9-11"},{"date":"2027-11-13","month":11,"day":13,"weekday":"토","is_sunday":false,"chapters":4,"label":"행 12-15"},{"date":"2027-11-14","month":11,"day":14,"weekday":"일","is_sunday":true,"chapters":3,"label":"행 16-18"},{"date":"2027-11-15","month":11,"day":15,"weekday":"월","is_sunday":false,"chapters":3,"label":"행 19-21"},{"date":"2027-11-16","month":11,"day":16,"weekday":"화","is_sunday":false,"chapters":3,"label":"행 22-24"},{"date":"2027-11-17","month":11,"day":17,"weekday":"수","is_sunday":false,"chapters":4,"label":"행 25-28"},{"date":"2027-11-18","month":11,"day":18,"weekday":"목","is_sunday":false,"chapters":3,"label":"롬 1-3"},{"date":"2027-11-19","month":11,"day":19,"weekday":"금","is_sunday":false,"chapters":3,"label":"롬 4-6"},{"date":"2027-11-20","month":11,"day":20,"weekday":"토","is_sunday":false,"chapters":3,"label":"롬 7-9"},{"date":"2027-11-21","month":11,"day":21,"weekday":"일","is_sunday":true,"chapters":4,"label":"롬 10-13"},{"date":"2027-11-22","month":11,"day":22,"weekday":"월","is_sunday":false,"chapters":3,"label":"롬 14-16"},{"date":"2027-11-23","month":11,"day":23,"weekday":"화","is_sunday":false,"chapters":3,"label":"고전 1-3"},{"date":"2027-11-24","month":11,"day":24,"weekday":"수","is_sunday":false,"chapters":3,"label":"고전 4-6"},{"date":"2027-11-25","month":11,"day":25,"weekday":"목","is_sunday":false,"chapters":4,"label":"고전 7-10"},{"date":"2027-11-26","month":11,"day":26,"weekday":"금","is_sunday":false,"chapters":3,"label":"고전 11-13"},{"date":"2027-11-27","month":11,"day":27,"weekday":"토","is_sunday":false,"chapters":3,"label":"고전 14-16"},{"date":"2027-11-28","month":11,"day":28,"weekday":"일","is_sunday":true,"chapters":4,"label":"고후 1-4"},{"date":"2027-11-29","month":11,"day":29,"weekday":"월","is_sunday":false,"chapters":3,"label":"고후 5-7"},{"date":"2027-11-30","month":11,"day":30,"weekday":"화","is_sunday":false,"chapters":3,"label":"고후 8-10"},{"date":"2027-12-01","month":12,"day":1,"weekday":"수","is_sunday":false,"chapters":3,"label":"고후 11-13"},{"date":"2027-12-02","month":12,"day":2,"weekday":"목","is_sunday":false,"chapters":4,"label":"갈 1-4"},{"date":"2027-12-03","month":12,"day":3,"weekday":"금","is_sunday":false,"chapters":3,"label":"갈 5-6 · 엡 1"},{"date":"2027-12-04","month":12,"day":4,"weekday":"토","is_sunday":false,"chapters":3,"label":"엡 2-4"},{"date":"2027-12-05","month":12,"day":5,"weekday":"일","is_sunday":true,"chapters":3,"label":"엡 5-6 · 빌 1"},{"date":"2027-12-06","month":12,"day":6,"weekday":"월","is_sunday":false,"chapters":4,"label":"빌 2-4 · 골 1"},{"date":"2027-12-07","month":12,"day":7,"weekday":"화","is_sunday":false,"chapters":3,"label":"골 2-4"},{"date":"2027-12-08","month":12,"day":8,"weekday":"수","is_sunday":false,"chapters":3,"label":"살전 1-3"},{"date":"2027-12-09","month":12,"day":9,"weekday":"목","is_sunday":false,"chapters":3,"label":"살전 4-5 · 살후 1"},{"date":"2027-12-10","month":12,"day":10,"weekday":"금","is_sunday":false,"chapters":4,"label":"살후 2-3 · 딤전 1-2"},{"date":"2027-12-11","month":12,"day":11,"weekday":"토","is_sunday":false,"chapters":3,"label":"딤전 3-5"},{"date":"2027-12-12","month":12,"day":12,"weekday":"일","is_sunday":true,"chapters":3,"label":"딤전 6 · 딤후 1-2"},{"date":"2027-12-13","month":12,"day":13,"weekday":"월","is_sunday":false,"chapters":3,"label":"딤후 3-4 · 딛 1"},{"date":"2027-12-14","month":12,"day":14,"weekday":"화","is_sunday":false,"chapters":4,"label":"딛 2-3 · 몬 1 · 히 1"},{"date":"2027-12-15","month":12,"day":15,"weekday":"수","is_sunday":false,"chapters":3,"label":"히 2-4"},{"date":"2027-12-16","month":12,"day":16,"weekday":"목","is_sunday":false,"chapters":3,"label":"히 5-7"},{"date":"2027-12-17","month":12,"day":17,"weekday":"금","is_sunday":false,"chapters":3,"label":"히 8-10"},{"date":"2027-12-18","month":12,"day":18,"weekday":"토","is_sunday":false,"chapters":4,"label":"히 11-13 · 약 1"},{"date":"2027-12-19","month":12,"day":19,"weekday":"일","is_sunday":true,"chapters":3,"label":"약 2-4"},{"date":"2027-12-20","month":12,"day":20,"weekday":"월","is_sunday":false,"chapters":3,"label":"약 5 · 벧전 1-2"},{"date":"2027-12-21","month":12,"day":21,"weekday":"화","is_sunday":false,"chapters":3,"label":"벧전 3-5"},{"date":"2027-12-22","month":12,"day":22,"weekday":"수","is_sunday":false,"chapters":4,"label":"벧후 1-3 · 요일 1"},{"date":"2027-12-23","month":12,"day":23,"weekday":"목","is_sunday":false,"chapters":3,"label":"요일 2-4"},{"date":"2027-12-24","month":12,"day":24,"weekday":"금","is_sunday":false,"chapters":3,"label":"요일 5 · 요이 1 · 요삼 1"},{"date":"2027-12-25","month":12,"day":25,"weekday":"토","is_sunday":false,"chapters":3,"label":"유 1 · 계 1-2"},{"date":"2027-12-26","month":12,"day":26,"weekday":"일","is_sunday":true,"chapters":4,"label":"계 3-6"},{"date":"2027-12-27","month":12,"day":27,"weekday":"월","is_sunday":false,"chapters":3,"label":"계 7-9"},{"date":"2027-12-28","month":12,"day":28,"weekday":"화","is_sunday":false,"chapters":3,"label":"계 10-12"},{"date":"2027-12-29","month":12,"day":29,"weekday":"수","is_sunday":false,"chapters":3,"label":"계 13-15"},{"date":"2027-12-30","month":12,"day":30,"weekday":"목","is_sunday":false,"chapters":4,"label":"계 16-19"},{"date":"2027-12-31","month":12,"day":31,"weekday":"금","is_sunday":false,"chapters":3,"label":"계 20-22"}];
+const PREFIX = "b27_";
+
+function isDone(dateStr) {
+  return localStorage.getItem(PREFIX + dateStr) === "1";
+}
+function toggleDone(dateStr) {
+  if (isDone(dateStr)) {
+    localStorage.removeItem(PREFIX + dateStr);
+  } else {
+    localStorage.setItem(PREFIX + dateStr, "1");
+  }
+  render();
+}
+
+// 오늘 날짜(서울 기준) 찾기; 2027년 범위 밖이면 1월 1일 표시
+function getTargetDate() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const iso = `${y}-${m}-${d}`;
+  const found = PLAN.find(x => x.date === iso);
+  return found ? { item: found, isToday: true } : { item: PLAN[0], isToday: false };
+}
+
+const initTarget = getTargetDate();
+let activeMonth = Number(sessionStorage.getItem("b27_tab") || initTarget.item.month);
+let onlyUnread = sessionStorage.getItem("b27_unread") === "1";
+
+const monthStrip = document.getElementById("monthStrip");
+for (let m = 1; m <= 12; m++) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "m-btn";
+  btn.dataset.m = m;
+  btn.textContent = `${m}월`;
+  btn.addEventListener("click", () => {
+    activeMonth = m;
+    sessionStorage.setItem("b27_tab", String(m));
+    render();
+  });
+  monthStrip.appendChild(btn);
+}
+const allBtn = document.createElement("button");
+allBtn.type = "button";
+allBtn.className = "m-btn";
+allBtn.dataset.m = 0;
+allBtn.textContent = "전체";
+allBtn.addEventListener("click", () => {
+  activeMonth = 0;
+  sessionStorage.setItem("b27_tab", "0");
+  render();
+});
+monthStrip.appendChild(allBtn);
+
+const unreadToggle = document.getElementById("unreadToggle");
+unreadToggle.addEventListener("click", () => {
+  onlyUnread = !onlyUnread;
+  sessionStorage.setItem("b27_unread", onlyUnread ? "1" : "0");
+  render();
+});
+
+document.getElementById("todayCard").addEventListener("click", () => {
+  const t = getTargetDate();
+  toggleDone(t.item.date);
+});
+
+function calcStreak() {
+  let maxStreak = 0, cur = 0;
+  for (const item of PLAN) {
+    if (isDone(item.date)) {
+      cur++;
+      if (cur > maxStreak) maxStreak = cur;
+    } else {
+      cur = 0;
+    }
+  }
+  return maxStreak;
+}
+
+function render() {
+  let doneDays = 0, doneCh = 0;
+  for (const item of PLAN) {
+    if (isDone(item.date)) {
+      doneDays++;
+      doneCh += item.chapters;
+    }
+  }
+  const pct = Math.round((doneCh / 1189) * 100);
+  document.getElementById("pctText").textContent = `${pct}%`;
+  document.getElementById("barFill").style.width = `${(doneCh / 1189) * 100}%`;
+  document.getElementById("statDays").textContent = `${doneDays} / 365`;
+  document.getElementById("statCh").textContent = `${doneCh.toLocaleString()} / 1,189`;
+  document.getElementById("statStreak").textContent = `${calcStreak()}일`;
+
+  // Today card
+  const t = getTargetDate();
+  const tDone = isDone(t.item.date);
+  const tc = document.getElementById("todayCard");
+  tc.classList.toggle("checked", tDone);
+  document.getElementById("todayTag").textContent = tDone
+    ? (t.isToday ? "오늘 말씀 완료 ✓" : "1월 1일 말씀 완료 ✓")
+    : (t.isToday ? "오늘의 말씀 · 눌러서 체크" : "첫날 말씀 · 눌러서 체크");
+  document.getElementById("todayReading").textContent = t.item.label;
+  document.getElementById("todayMeta").textContent = `2027년 ${t.item.month}월 ${t.item.day}일 (${t.item.weekday}) · ${t.item.chapters}장`;
+
+  // Month buttons
+  document.querySelectorAll(".m-btn").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.m) === activeMonth);
+  });
+  unreadToggle.classList.toggle("active", onlyUnread);
+
+  // Filtered rows
+  const pool = activeMonth === 0 ? PLAN : PLAN.filter(x => x.month === activeMonth);
+  const poolDone = pool.filter(x => isDone(x.date)).length;
+  const poolCh = pool.reduce((a, b) => a + b.chapters, 0);
+  document.getElementById("monthSummary").textContent = activeMonth === 0
+    ? `전체 ${poolDone} / 365일 · ${poolCh.toLocaleString()}장`
+    : `${activeMonth}월 ${poolDone} / ${pool.length}일 · ${poolCh}장`;
+
+  const shown = onlyUnread ? pool.filter(x => !isDone(x.date)) : pool;
+  const wrap = document.getElementById("listWrap");
+  wrap.innerHTML = "";
+  if (shown.length === 0) {
+    wrap.innerHTML = '<div class="empty">모두 읽으셨습니다! 수고하셨어요 🙏</div>';
+    return;
+  }
+
+  let lastMonth = -1;
+  for (const item of shown) {
+    if (activeMonth === 0 && item.month !== lastMonth) {
+      lastMonth = item.month;
+      const mh = document.createElement("div");
+      mh.className = "month-head";
+      const mp = PLAN.filter(x => x.month === item.month);
+      const md = mp.filter(x => isDone(x.date)).length;
+      mh.innerHTML = `<span>${item.month}월</span><span>${md} / ${mp.length}일</span>`;
+      wrap.appendChild(mh);
+    }
+    const done = isDone(item.date);
+    const row = document.createElement("div");
+    row.className = "row"
+      + (item.is_sunday ? " sun" : (item.weekday === "토" ? " sat" : ""))
+      + (done ? " checked" : "");
+    row.setAttribute("role", "checkbox");
+    row.setAttribute("aria-checked", done ? "true" : "false");
+    row.innerHTML = `
+      <div class="row-left">
+        <div class="row-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="row-date">${item.day}일(${item.weekday})</span>
+        <span class="row-label">${item.label}</span>
+      </div>
+      <span class="row-ch">${item.chapters}장</span>
+    `;
+    row.addEventListener("click", () => toggleDone(item.date));
+    wrap.appendChild(row);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
